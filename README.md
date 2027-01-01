@@ -1,48 +1,30 @@
 <p align="center">
-  <img src="/public/favicon.svg" width="50" alt="Logo" />
+  <img src="/public/favicon.svg" width="56" alt="Shaurya Chaudhary Logo" />
 </p>
-<h1 align="center">Personal portfolio</h1>
+<h1 align="center">Shaurya Chaudhary — Portfolio</h1>
 
-My design portfolio to showcase a few projects. Built with [Remix](https://remix.run/), [Three.js](https://threejs.org/), and [Framer Motion](https://www.framer.com/motion/).
+Comic-inspired developer portfolio for **Shaurya Chaudhary** (B.Tech Mathematics & Computing @ DTU). Built with **Remix**, **Vite**, **Framer Motion**, **HTML5 Canvas**, and **Web Audio API**.
 
-## Install & run
+## Features
+- Interactive **Issue Switcher** (`VOL.1` Sunburst Cream · `NOIR` Manga B&W · `NIGHT` Dark Variant)
+- Full-screen jagged **comic page-tear transitions** with synthesized paper-rip SFX
+- **3D comic page-turn** interactive story sequence with click impact bursts
+- **Live GitHub & LeetCode telemetry** via Remix server loader with graceful fallback
+- Filterable 3D-tilt **Build Vault** project cards with slide-over dossier drawers
+- Custom **comic sound pack**, **custom cursor**, interactive **terminal**, and **printable resume modal**
 
-Make sure you have nodejs `19.9.0` or higher and npm `9.6.3` or higher installed. Install dependencies with:
+## Local Development
 
 ```bash
 npm install
-```
-
-Once it's done start up a local server with:
-
-```bash
 npm run dev
 ```
 
-To view the components storybook:
+## Build
 
 ```bash
-npm run dev:storybook
+npm run build
 ```
 
-## Deployment
-
-I've set up the site using Cloudflare for hosting. Deploy the site to Cloudflare Pages:
-
-```bash
-npm run deploy
-```
-
-## FAQs
-
-<details>
-  <summary>How do I change the color on the <code>DisplacementSphere</code> (blobby rotating thing in the background).</summary>
-  
-  You'll need to edit the fragment shader. Check out the GLSL file at `app/routes/home/displacement-sphere-fragment.glsl` for details.
-</details>
-
-<details>
-  <summary>How do I get the contact form to work?</summary>
-  
-  To get the contact form working create an AWS account and set up SES (Simple Email service). Then plug in your details into `.dev.vars.example` and rename it to `.dev.vars`. You'll also need to add these as enviroment variables in the Cloudflare dashboard for it to work in production. Or if you don't mind sending through gmail use [nodemailer](https://nodemailer.com/) instead.
-</details>
+## Deploy
+Push to `main` on [GitHub](https://github.com/SGSShaurya5497/Portfolio-Website) — Vercel automatically builds and deploys to [shaurya-chaudhary.vercel.app](https://shaurya-chaudhary.vercel.app).
