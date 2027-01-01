@@ -81,8 +81,8 @@ function ComicArtScene({ id, accent }) {
               x="400"
               y="222"
               textAnchor="middle"
-              fontFamily="Bangers"
-              fontSize="74"
+              fontFamily="Dela Gothic One"
+              fontSize="52"
               fill="#0A0914"
               stroke="none"
             >
@@ -122,14 +122,14 @@ function ComicArtScene({ id, accent }) {
             <line x1="322" y1="204" x2="478" y2="204" stroke="#FFDE00" strokeWidth="5" />
             {/* Side Comic Badge */}
             <rect x="64" y="135" width="185" height="90" rx="4" fill="#FFDE00" transform="rotate(-5 156 180)" />
-            <text x="156" y="176" textAnchor="middle" fontFamily="Bangers" fontSize="34" fill="#0A0914" stroke="none" transform="rotate(-5 156 180)">
+            <text x="156" y="176" textAnchor="middle" fontFamily="Dela Gothic One" fontSize="24" fill="#0A0914" stroke="none" transform="rotate(-5 156 180)">
               30+ USERS
             </text>
             <text x="156" y="206" textAnchor="middle" fontFamily="JetBrains Mono" fontSize="14" fontWeight="700" fill="#0A0914" stroke="none" transform="rotate(-5 156 180)">
               ON PLAY STORE
             </text>
             <rect x="552" y="160" width="185" height="84" rx="4" fill="#2EFFA8" transform="rotate(4 644 202)" />
-            <text x="644" y="198" textAnchor="middle" fontFamily="Bangers" fontSize="30" fill="#0A0914" stroke="none" transform="rotate(4 644 202)">
+            <text x="644" y="198" textAnchor="middle" fontFamily="Dela Gothic One" fontSize="20" fill="#0A0914" stroke="none" transform="rotate(4 644 202)">
               QR + FACE ID
             </text>
             <text x="644" y="226" textAnchor="middle" fontFamily="JetBrains Mono" fontSize="13" fontWeight="700" fill="#0A0914" stroke="none" transform="rotate(4 644 202)">
@@ -158,7 +158,7 @@ function ComicArtScene({ id, accent }) {
             <path d="M452 152 L544 198 M452 198 L544 152 M498 138 L498 210" stroke="#FFDE00" strokeWidth="3" />
             {/* Alert Callout */}
             <rect x="86" y="148" width="215" height="78" fill="#FFDE00" stroke="#0a0914" strokeWidth="4" transform="rotate(-4 193 187)" />
-            <text x="193" y="185" textAnchor="middle" fontFamily="Bangers" fontSize="34" fill="#0A0914" stroke="none" transform="rotate(-4 193 187)">
+            <text x="193" y="185" textAnchor="middle" fontFamily="Dela Gothic One" fontSize="21" fill="#0A0914" stroke="none" transform="rotate(-4 193 187)">
               NET DETECTED!
             </text>
             <text x="193" y="212" textAnchor="middle" fontFamily="JetBrains Mono" fontSize="14" fontWeight="700" fill="#FF2257" stroke="none" transform="rotate(-4 193 187)">
@@ -183,7 +183,7 @@ function ComicArtScene({ id, accent }) {
             <circle cx="570" cy="220" r="46" fill="#FFFDF7" />
             {/* Center Comic Power Card */}
             <polygon points="270,115 530,98 518,336 258,350" fill="#0A0914" />
-            <text x="394" y="212" textAnchor="middle" fontFamily="Bangers" fontSize="82" fill="#FFDE00" stroke="none">
+            <text x="394" y="212" textAnchor="middle" fontFamily="Dela Gothic One" fontSize="54" fill="#FFDE00" stroke="none">
               193 LC
             </text>
             <text x="394" y="254" textAnchor="middle" fontFamily="JetBrains Mono" fontSize="18" fontWeight="700" fill="#00F0FF" stroke="none">
@@ -212,11 +212,11 @@ function ComicArtScene({ id, accent }) {
             x="400"
             y="128"
             textAnchor="middle"
-            fontFamily="Bangers"
-            fontSize="74"
+            fontFamily="Dela Gothic One"
+            fontSize="44"
             fill="#0A0914"
             stroke="#FFFDF7"
-            strokeWidth="3"
+            strokeWidth="2.5"
           >
             NEXT CHAPTER: DTU ’29
           </text>

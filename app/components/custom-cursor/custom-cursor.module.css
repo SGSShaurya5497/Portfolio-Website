@@ -64,6 +64,17 @@
   white-space: nowrap;
 }
 
+@keyframes pulseRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
 .pulse {
   position: fixed;
   width: 26px;

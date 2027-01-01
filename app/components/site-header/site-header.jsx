@@ -12,7 +12,8 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export function SiteHeader({ onOpenResume }) {
+export function SiteHeader({ onOpenResume, issue = 'sunburst', onCycleIssue }) {
+  const issueLabel = issue === 'noir' ? 'NOIR' : issue === 'night' ? 'NIGHT' : 'VOL.1';
   const [depth, setDepth] = useState(0);
   const [active, setActive] = useState('');
   const [scrolled, setScrolled] = useState(false);
@@ -67,17 +68,42 @@ export function SiteHeader({ onOpenResume }) {
             href="#intro"
             className={styles.brand}
             data-cursor="TOP"
+            aria-label="Shaurya Chaudhary — Back to top"
             onClick={e => {
               e.preventDefault();
               playPing(480, 0.04);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           >
-            <span className={styles.brandMark}>
-              <span className={styles.brandDot} />
-              SC
+            <span className={styles.logoBadge} aria-hidden="true">
+              <svg viewBox="0 0 40 40" className={styles.logoSvg}>
+                <polygon
+                  points="6,4 34,2 38,20 33,37 6,38 2,20"
+                  fill="#FF2257"
+                  stroke="#0A0914"
+                  strokeWidth="3"
+                />
+                <polygon
+                  points="4,2 32,4 35,20 31,35 4,36 0,20"
+                  fill="#FFDE00"
+                  stroke="#0A0914"
+                  strokeWidth="2.5"
+                />
+                <path
+                  d="M27 11 L15 11 L13 19 L25 20 L24 29 L12 29"
+                  fill="none"
+                  stroke="#0A0914"
+                  strokeWidth="4.2"
+                  strokeLinecap="square"
+                  strokeLinejoin="miter"
+                />
+                <path d="M22 6 L17 20 L23 20 L17 34" fill="none" stroke="#FF2257" strokeWidth="2.2" />
+              </svg>
             </span>
-            <span className={styles.brandMeta}>DTU // &apos;29</span>
+            <span className={styles.brandText}>
+              <strong className={styles.brandTitle}>SHAURYA</strong>
+              <span className={styles.brandMeta}>DTU // &apos;29</span>
+            </span>
           </a>
 
           <nav className={styles.nav} aria-label="Primary">
@@ -107,6 +133,19 @@ export function SiteHeader({ onOpenResume }) {
               <span className={styles.depthLabel}>DEPTH</span>
               <span className={styles.depthValue}>{String(depth).padStart(3, '0')}%</span>
             </span>
+
+            <button
+              type="button"
+              className={styles.issueBtn}
+              onClick={() => {
+                playTick();
+                onCycleIssue?.();
+              }}
+              aria-label={`Switch comic issue theme (current: ${issueLabel})`}
+              data-cursor="FLIP"
+            >
+              {issueLabel}
+            </button>
 
             <button
               type="button"

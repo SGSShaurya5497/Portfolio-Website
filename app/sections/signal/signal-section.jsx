@@ -64,18 +64,23 @@ function generateHeatmapData() {
   return grid;
 }
 
-export function SignalSection() {
+export function SignalSection({ liveStats }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.2 });
   const [hoveredTopic, setHoveredTopic] = useState(null);
   const [hoveredCell, setHoveredCell] = useState(null);
 
-  const heatmap = useMemo(() => generateHeatmapData(), []);
+  const signals = liveStats?.signals || SIGNALS;
+  const leetcode = liveStats?.leetcode || LEETCODE;
+  const githubCommits = liveStats?.githubCommits || 1067;
+  const githubRepos = liveStats?.githubRepos || 33;
+  const fallbackHeatmap = useMemo(() => generateHeatmapData(), []);
+  const heatmap = liveStats?.heatmap || fallbackHeatmap;
   const radius = 64;
   const circumference = 2 * Math.PI * radius;
-  const easyArc = (LEETCODE.easy.count / LEETCODE.solved) * circumference;
-  const medArc = (LEETCODE.medium.count / LEETCODE.solved) * circumference;
-  const hardArc = (LEETCODE.hard.count / LEETCODE.solved) * circumference;
+  const easyArc = (leetcode.easy.count / leetcode.solved) * circumference;
+  const medArc = (leetcode.medium.count / leetcode.solved) * circumference;
+  const hardArc = (leetcode.hard.count / leetcode.solved) * circumference;
 
   const accentHex = {
     cyan: '#0284C7',
@@ -90,7 +95,9 @@ export function SignalSection() {
       <div className={styles.container}>
         <div className={styles.headerRow}>
           <div>
-            <span className={styles.kicker}>CHAPTER 02 // VERIFIED TELEMETRY</span>
+            <span className={styles.kicker}>
+              CHAPTER 02 // {liveStats?.isLive ? 'LIVE TELEMETRY ●' : 'VERIFIED TELEMETRY'}
+            </span>
             <h2 className={styles.title}>
               Proof of <span className={styles.serif}>Work.</span>
             </h2>
@@ -103,7 +110,7 @@ export function SignalSection() {
 
         {/* 4 Metric Cards */}
         <div className={styles.signalGrid}>
-          {SIGNALS.map((sig, idx) => (
+          {signals.map((sig, idx) => (
             <motion.div
               key={sig.id}
               className={styles.signalCard}
@@ -217,7 +224,7 @@ export function SignalSection() {
                   />
                 </svg>
                 <div className={styles.donutCenter}>
-                  <span className={styles.donutNum}>{LEETCODE.solved}</span>
+                  <span className={styles.donutNum}>{leetcode.solved}</span>
                   <span className={styles.donutSub}>SOLVED</span>
                 </div>
               </div>
@@ -227,22 +234,22 @@ export function SignalSection() {
                   <span className={styles.diffBadge} data-tier="easy">
                     Easy
                   </span>
-                  <strong>{LEETCODE.easy.count}</strong>
-                  <span className={styles.diffTot}>/ {LEETCODE.easy.total}</span>
+                  <strong>{leetcode.easy.count}</strong>
+                  <span className={styles.diffTot}>/ {leetcode.easy.total}</span>
                 </div>
                 <div className={styles.diffRow}>
                   <span className={styles.diffBadge} data-tier="med">
                     Medium
                   </span>
-                  <strong>{LEETCODE.medium.count}</strong>
-                  <span className={styles.diffTot}>/ {LEETCODE.medium.total}</span>
+                  <strong>{leetcode.medium.count}</strong>
+                  <span className={styles.diffTot}>/ {leetcode.medium.total}</span>
                 </div>
                 <div className={styles.diffRow}>
                   <span className={styles.diffBadge} data-tier="hard">
                     Hard
                   </span>
-                  <strong>{LEETCODE.hard.count}</strong>
-                  <span className={styles.diffTot}>/ {LEETCODE.hard.total}</span>
+                  <strong>{leetcode.hard.count}</strong>
+                  <span className={styles.diffTot}>/ {leetcode.hard.total}</span>
                 </div>
                 <div className={styles.lcMetaRow}>
                   <span>{LEETCODE.submissions} submissions</span>
@@ -303,7 +310,9 @@ export function SignalSection() {
             <div className={styles.panelHeader}>
               <div>
                 <span className={styles.panelTagDark}>GITHUB // CONTRIBUTION PULSE</span>
-                <h3 className={styles.panelTitleDark}>1,067 contributions in the last year</h3>
+                <h3 className={styles.panelTitleDark}>
+                  {githubCommits.toLocaleString('en-IN')} contributions in the last year
+                </h3>
               </div>
               <a
                 href={PROFILE.links.github}
@@ -326,7 +335,9 @@ export function SignalSection() {
                         key={`${wIdx}-${dIdx}`}
                         className={styles.heatCell}
                         data-level={cell.level}
-                        onMouseEnter={() => setHoveredCell({ w: wIdx + 1, count: cell.count })}
+                        onMouseEnter={() =>
+                          setHoveredCell({ w: wIdx + 1, count: cell.count, date: cell.date })
+                        }
                         onMouseLeave={() => setHoveredCell(null)}
                       />
                     ))}
@@ -336,8 +347,8 @@ export function SignalSection() {
               <div className={styles.heatmapFooter}>
                 <span>
                   {hoveredCell
-                    ? `Week ${hoveredCell.w} · ~${hoveredCell.count} commits`
-                    : 'Peak sprint: Aug – Oct · 33 repositories'}
+                    ? `${hoveredCell.date ? `${hoveredCell.date} · ` : `Week ${hoveredCell.w} · `}${hoveredCell.count} commits`
+                    : `${githubRepos} public repositories · live sync`}
                 </span>
                 <div className={styles.legend}>
                   <span>less</span>

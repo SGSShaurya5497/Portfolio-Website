@@ -39,9 +39,10 @@
   --ink-secondary: #2e2948;
   --ink-soft: #524b73;
 
-  /* Typography */
-  --font-display: 'Bangers', 'Space Grotesk', Impact, sans-serif;
-  --font-body: 'Space Grotesk', system-ui, sans-serif;
+  /* Typography — Dela Gothic One (bold comic-poster display) + Syne (stylish subtitles) + Bricolage Grotesque (body) */
+  --font-display: 'Dela Gothic One', 'Syne', Impact, sans-serif;
+  --font-sub: 'Syne', 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-serif: 'Instrument Serif', Georgia, serif;
 
@@ -203,4 +204,24 @@ body[data-custom-cursor='true'] [role='button'] {
 /* Tactile comic-button press feel globally */
 button:active {
   transform: translate(2px, 2px);
+}
+
+/* Comic Issue Switcher Themes */
+body[data-issue='noir'] {
+  filter: grayscale(1) contrast(1.12);
+}
+
+body[data-issue='night'] {
+  --paper-cream: #130f26;
+  --paper-white: #181331;
+  --paper-sky: #10203a;
+  --paper-peach: #2a1026;
+  --paper-sun: #2b2410;
+  --ice-bg: #120f24;
+  filter: invert(0.92) hue-rotate(180deg) saturate(1.25);
+}
+
+body[data-issue='night'] img,
+body[data-issue='night'] video {
+  filter: invert(1) hue-rotate(180deg);
 }

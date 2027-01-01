@@ -202,7 +202,10 @@ function SonarCanvas() {
   return <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />;
 }
 
-export function HeroSection({ onOpenResume }) {
+export function HeroSection({ onOpenResume, liveStats }) {
+  const commits = liveStats?.githubCommits || 1067;
+  const lcSolved = liveStats?.leetcode?.solved || 193;
+  const repos = liveStats?.githubRepos || 33;
   const [roleIdx, setRoleIdx] = useState(0);
   const [cmdInput, setCmdInput] = useState('');
   const [history, setHistory] = useState([
@@ -383,14 +386,14 @@ export function HeroSection({ onOpenResume }) {
             >
               <div className={styles.teleItem}>
                 <span className={styles.teleVal} style={{ color: 'var(--sig-emerald)' }}>
-                  1,067
+                  {commits.toLocaleString('en-IN')}
                 </span>
                 <span className={styles.teleLbl}>commits / yr</span>
               </div>
               <div className={styles.teleDivider} />
               <div className={styles.teleItem}>
                 <span className={styles.teleVal} style={{ color: 'var(--sig-cyan)' }}>
-                  193
+                  {lcSolved}
                 </span>
                 <span className={styles.teleLbl}>LeetCode solved</span>
               </div>
@@ -403,7 +406,7 @@ export function HeroSection({ onOpenResume }) {
               </div>
               <div className={styles.teleDivider} />
               <div className={styles.teleItem}>
-                <span className={styles.teleVal}>33</span>
+                <span className={styles.teleVal}>{repos}</span>
                 <span className={styles.teleLbl}>GitHub repos</span>
               </div>
             </motion.div>

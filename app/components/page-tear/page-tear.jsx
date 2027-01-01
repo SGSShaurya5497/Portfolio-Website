@@ -82,10 +82,30 @@ export function PageTearOverlay() {
       }
     };
 
+    const onManualTear = e => {
+      const detail = e?.detail;
+      if (!detail) return;
+      const now = Date.now();
+      cooldownRef.current = now;
+      playPaperRip();
+      setTear({
+        id: `manual-${now}`,
+        word: detail.word || 'RIP!',
+        color: detail.color || '#FFF3D6',
+        accent: detail.accent || '#FF2257',
+        key: now,
+      });
+      setTimeout(() => {
+        setTear(curr => (curr?.key === now ? null : curr));
+      }, 1780);
+    };
+
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('comic:tear', onManualTear);
     return () => {
       clearTimeout(readyTimer);
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('comic:tear', onManualTear);
     };
   }, []);
 
