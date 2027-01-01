@@ -63,7 +63,7 @@ export default function App() {
         <Links />
         <link rel="canonical" href={canonicalUrl} />
       </head>
-      <body data-theme="dark">
+      <body data-issue="sunburst">
         <VisuallyHidden showOnFocus as="a" href="#main-content">
           Skip to main content
         </VisuallyHidden>
@@ -85,11 +85,11 @@ export function ErrorBoundary() {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#07090D" />
+        <meta name="theme-color" content="#FFF3D6" />
         <Meta />
         <Links />
       </head>
-      <body data-theme="dark">
+      <body data-issue="sunburst">
         <Error error={error} />
         <ScrollRestoration />
         <Scripts />
