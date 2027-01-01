@@ -3,6 +3,7 @@ import { MotionConfig } from 'framer-motion';
 import { baseMeta } from '~/utils/meta';
 import config from '~/config.json';
 import { Preloader } from '~/components/preloader/preloader';
+import { PageTearOverlay } from '~/components/page-tear/page-tear';
 import { CustomCursor } from '~/components/custom-cursor/custom-cursor';
 import { SiteHeader } from '~/components/site-header/site-header';
 import { ResumeModal } from '~/components/resume-modal/resume-modal';
@@ -40,6 +41,7 @@ export const Home = () => {
   return (
     <MotionConfig reducedMotion="user">
       <Preloader />
+      <PageTearOverlay />
       <CustomCursor />
       <SiteHeader onOpenResume={() => setResumeOpen(true)} />
       <HeroSection onOpenResume={() => setResumeOpen(true)} />

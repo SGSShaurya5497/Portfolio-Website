@@ -432,14 +432,14 @@ export function ComicStory() {
                     opacity: 0.15,
                     scale: 0.95,
                   }}
-                  transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.92, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <ComicArtScene id={panel.id} accent={panel.accent} />
                   <motion.div
                     className={styles.pageCurlShade}
-                    initial={{ opacity: 0.55 }}
+                    initial={{ opacity: 0.58 }}
                     animate={{ opacity: 0 }}
-                    transition={{ duration: 0.45 }}
+                    transition={{ duration: 0.85 }}
                     aria-hidden="true"
                   />
                   <div className={styles.panelInkFrame} aria-hidden="true" />

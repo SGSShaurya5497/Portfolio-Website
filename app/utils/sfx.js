@@ -67,7 +67,7 @@ export function playPageFlip() {
   if (!sfxEnabled) return;
   const ctx = getCtx();
   if (!ctx) return;
-  const duration = 0.22;
+  const duration = 0.42;
   const bufferSize = Math.floor(ctx.sampleRate * duration);
   const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
   const data = buffer.getChannelData(0);
@@ -88,6 +88,43 @@ export function playPageFlip() {
 
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(0.18, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+  noise.start();
+}
+
+// Dramatic comic-book paper RIP sound for full-screen page-tear transitions
+export function playPaperRip() {
+  if (!sfxEnabled) return;
+  const ctx = getCtx();
+  if (!ctx) return;
+  const duration = 0.62;
+  const bufferSize = Math.floor(ctx.sampleRate * duration);
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    const t = i / bufferSize;
+    // Jagged serrated rip envelope
+    const flutter = 0.65 + 0.35 * Math.sin(t * 90);
+    const env = Math.sin(Math.pow(t, 0.7) * Math.PI) * flutter;
+    data[i] = (Math.random() * 2 - 1) * env * 0.75;
+  }
+
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.setValueAtTime(1600, ctx.currentTime);
+  filter.frequency.exponentialRampToValueAtTime(3400, ctx.currentTime + duration * 0.45);
+  filter.frequency.exponentialRampToValueAtTime(1100, ctx.currentTime + duration);
+  filter.Q.value = 0.85;
+
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.24, ctx.currentTime);
   gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
 
   noise.connect(filter);
