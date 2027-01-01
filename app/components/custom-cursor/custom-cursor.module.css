@@ -1,0 +1,74 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sig-ember);
+  border: 2px solid #0a0914;
+  transition: opacity 0.18s ease;
+  will-change: transform;
+}
+
+.dotHover {
+  opacity: 0;
+}
+
+.ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2.5px solid #0a0914;
+  background: rgba(255, 222, 0, 0.22);
+  display: grid;
+  place-items: center;
+  transition: width 0.24s var(--ease-expo), height 0.24s var(--ease-expo),
+    background-color 0.2s ease, border-radius 0.2s ease;
+  will-change: transform;
+}
+
+.ringHover {
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 34, 87, 0.2);
+}
+
+.ringLabeled {
+  width: auto;
+  min-width: 62px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 4px;
+  background: var(--sig-amber);
+  border: 2.5px solid #0a0914;
+  box-shadow: 3px 3px 0 var(--sig-ember);
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: #0a0914;
+  white-space: nowrap;
+}
+
+.pulse {
+  position: fixed;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid var(--sig-ember);
+  animation: pulseRing 0.55s var(--ease-expo) forwards;
+}

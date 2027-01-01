@@ -1,0 +1,143 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(4, 6, 10, 0.84);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.sheet {
+  width: min(820px, 100%);
+  max-height: 92vh;
+  background: #0d121a;
+  border: 1px solid rgba(34, 229, 255, 0.28);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #070a0f;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.1);
+}
+
+.toolLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--sig-cyan);
+}
+
+.toolActions {
+  display: flex;
+  gap: 8px;
+}
+
+.printBtn,
+.closeBtn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.printBtn {
+  background: var(--sig-cyan);
+  color: #040608;
+}
+
+.closeBtn {
+  border: 1px solid rgba(226, 232, 240, 0.22);
+  color: var(--ink-primary);
+}
+
+.paper {
+  padding: clamp(24px, 4vw, 44px);
+  background: #f8fafc;
+  color: #0f172a;
+  overflow-y: auto;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.rHead {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.rHead h2 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin: 0 0 6px;
+}
+
+.rHead p {
+  font-size: 12.5px;
+  color: #334155;
+  margin: 2px 0;
+}
+
+.rHead a {
+  color: #0369a1;
+  text-decoration: underline;
+}
+
+.rSec {
+  margin-bottom: 16px;
+}
+
+.rSec h3 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  border-bottom: 1.5px solid #0f172a;
+  padding-bottom: 3px;
+  margin: 0 0 8px;
+}
+
+.rSec p,
+.rSec li {
+  font-size: 13px;
+  color: #1e293b;
+}
+
+.rRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+}
+
+.rProj {
+  margin-bottom: 10px;
+}
+
+.rProj strong {
+  display: block;
+  font-size: 13.5px;
+  margin-bottom: 4px;
+}
+
+.rSec ul {
+  padding-left: 18px;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.skillLine {
+  margin-bottom: 3px;
+}

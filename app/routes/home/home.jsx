@@ -1,127 +1,55 @@
-import arbTextureLarge from '~/assets/arb-app-large.jpg';
-import arbTexturePlaceholder from '~/assets/arb-app-placeholder.jpg';
-import arbTexture from '~/assets/arb-app.jpg';
-import { Footer } from '~/components/footer';
+import { useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { baseMeta } from '~/utils/meta';
-import { Intro } from './intro';
-import { Profile } from './profile';
-import { ProjectSummary } from './project-summary';
-import { Skills } from './skills';
-import { useEffect, useRef, useState } from 'react';
 import config from '~/config.json';
-import styles from './home.module.css';
+import { Preloader } from '~/components/preloader/preloader';
+import { CustomCursor } from '~/components/custom-cursor/custom-cursor';
+import { SiteHeader } from '~/components/site-header/site-header';
+import { ResumeModal } from '~/components/resume-modal/resume-modal';
+import { HeroSection } from '~/sections/hero/hero-section';
+import { ComicStory } from '~/sections/comic-story/comic-story';
+import { SignalSection } from '~/sections/signal/signal-section';
+import { ProjectsSection } from '~/sections/projects/projects-section';
+import { JourneySection } from '~/sections/journey/journey-section';
+import { StackSection } from '~/sections/stack/stack-section';
+import { ContactSection } from '~/sections/contact/contact-section';
 
-// Prefetch draco decoader wasm
-export const links = () => {
-  return [
-    {
-      rel: 'prefetch',
-      href: '/draco/draco_wasm_wrapper.js',
-      as: 'script',
-      type: 'text/javascript',
-      importance: 'low',
-    },
-    {
-      rel: 'prefetch',
-      href: '/draco/draco_decoder.wasm',
-      as: 'fetch',
-      type: 'application/wasm',
-      importance: 'low',
-    },
-  ];
-};
+export const links = () => [];
 
 export const meta = () => {
   return baseMeta({
-    title: 'Backend Developer + DevOps',
-    description: `Portfolio of ${config.name} — a backend developer and DevOps engineer building scalable systems with Python, C/C++, and React.`,
+    title: 'Shaurya Chaudhary — Full-Stack, ML & Systems',
+    description: `Portfolio of ${config.name} — Mathematics & Computing @ DTU. Founder @ Gymward. Building full-stack products, computer vision pipelines, and systems software.`,
   });
 };
 
 export const Home = () => {
-  const [visibleSections, setVisibleSections] = useState([]);
-  const [scrollIndicatorHidden, setScrollIndicatorHidden] = useState(false);
-  const intro = useRef();
-  const projectOne = useRef();
-  const skillsSection = useRef();
-  const details = useRef();
+  const [resumeOpen, setResumeOpen] = useState(false);
 
+  // Escape key closes modals cleanly
   useEffect(() => {
-    const sections = [intro, projectOne, skillsSection, details];
-
-    const sectionObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const section = entry.target;
-            observer.unobserve(section);
-            setVisibleSections(prevSections => {
-              if (prevSections.includes(section)) return prevSections;
-              return [...prevSections, section];
-            });
-          }
-        });
-      },
-      { rootMargin: '0px 0px -10% 0px', threshold: 0.1 }
-    );
-
-    const indicatorObserver = new IntersectionObserver(
-      ([entry]) => {
-        setScrollIndicatorHidden(!entry.isIntersecting);
-      },
-      { rootMargin: '-100% 0px 0px 0px' }
-    );
-
-    sections.forEach(section => {
-      sectionObserver.observe(section.current);
-    });
-
-    indicatorObserver.observe(intro.current);
-
-    return () => {
-      sectionObserver.disconnect();
-      indicatorObserver.disconnect();
+    const onKey = e => {
+      if (e.key === 'Escape') {
+        setResumeOpen(false);
+      }
     };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   return (
-    <div className={styles.home}>
-      <Intro
-        id="intro"
-        sectionRef={intro}
-        scrollIndicatorHidden={scrollIndicatorHidden}
-      />
-      <ProjectSummary
-        id="project-1"
-        sectionRef={projectOne}
-        visible={visibleSections.includes(projectOne.current)}
-        index={1}
-        title="Real-time Arbitrage & ETF Monitor"
-        description="A fintech terminal that tracks arbitrage opportunities, ETF price ticks, basis points (BPS), and Z-scores across NSE instruments in real time"
-        buttonText="View on GitHub"
-        buttonLink="https://github.com/SGSShaurya5497/Arb"
-        model={{
-          type: 'laptop',
-          alt: 'Arb real-time arbitrage monitor dashboard',
-          textures: [
-            {
-              srcSet: `${arbTexture} 1280w, ${arbTextureLarge} 2560w`,
-              placeholder: arbTexturePlaceholder,
-            },
-          ],
-        }}
-      />
-      <Skills
-        id="skills"
-        sectionRef={skillsSection}
-        visible={visibleSections.includes(skillsSection.current)}
-      />
-      <Profile
-        sectionRef={details}
-        visible={visibleSections.includes(details.current)}
-        id="details"
-      />
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <Preloader />
+      <CustomCursor />
+      <SiteHeader onOpenResume={() => setResumeOpen(true)} />
+      <HeroSection onOpenResume={() => setResumeOpen(true)} />
+      <ComicStory />
+      <SignalSection />
+      <ProjectsSection />
+      <JourneySection />
+      <StackSection />
+      <ContactSection onOpenResume={() => setResumeOpen(true)} />
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+    </MotionConfig>
   );
 };

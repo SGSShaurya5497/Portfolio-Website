@@ -1,0 +1,206 @@
+:root {
+  /* Authentic Spider-Verse Printed Comic Palette (No dark cyberpunk void!) */
+  --paper-cream: #fff3d6;
+  --paper-white: #fffdf7;
+  --paper-sky: #daf6ff;
+  --paper-peach: #ffe1eb;
+  --paper-sun: #ffe97a;
+  --ink-black: #0a0914;
+  --ink-navy: #171333;
+  --ink-muted: #464063;
+
+  /* Legacy vars mapped cleanly to light comic-page system */
+  --obs-bg: #fff3d6;
+  --obs-bg-deep: #171333;
+  --obs-surface: #ffffff;
+  --obs-surface-2: #fff7e6;
+  --obs-surface-glass: rgba(255, 253, 247, 0.92);
+  --obs-line: rgba(10, 9, 20, 0.16);
+  --obs-line-strong: #0a0914;
+
+  --ice-bg: #fffdf7;
+  --ice-surface: #ffffff;
+  --ice-ink: #0a0914;
+  --ice-muted: #423c5e;
+  --ice-line: #0a0914;
+
+  /* Punchy Comic Print Inks */
+  --sig-cyan: #00b8d9;
+  --sig-cyan-dim: rgba(0, 184, 217, 0.16);
+  --sig-emerald: #00b86b;
+  --sig-emerald-dim: rgba(0, 184, 107, 0.16);
+  --sig-ember: #ff2257;
+  --sig-ember-dim: rgba(255, 34, 87, 0.18);
+  --sig-violet: #7c3aed;
+  --sig-amber: #ffde00;
+
+  /* High-Contrast Ink Text */
+  --ink-primary: #0a0914;
+  --ink-secondary: #2e2948;
+  --ink-soft: #524b73;
+
+  /* Typography */
+  --font-display: 'Bangers', 'Space Grotesk', Impact, sans-serif;
+  --font-body: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  /* Easing */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --max-w: 1320px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+html {
+  background-color: var(--paper-cream);
+  color: var(--ink-black);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sig-ember) var(--paper-cream);
+}
+
+body {
+  background-color: var(--paper-cream);
+  color: var(--ink-black);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+body[data-custom-cursor='true'],
+body[data-custom-cursor='true'] a,
+body[data-custom-cursor='true'] button,
+body[data-custom-cursor='true'] [role='button'] {
+  cursor: none;
+}
+
+::selection {
+  background: var(--sig-amber);
+  color: #0a0914;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper-cream);
+  border-left: 2px solid #0a0914;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--sig-ember), var(--sig-amber), var(--sig-cyan));
+  border: 2px solid #0a0914;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes marqueeLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes radarRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes blinkCursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes comicGlitch {
+  0%,
+  92%,
+  100% {
+    text-shadow: 5px 5px 0 var(--sig-ember), -3px -2px 0 var(--sig-cyan);
+    transform: translate(0, 0);
+  }
+  94% {
+    text-shadow: -5px 2px 0 var(--sig-ember), 5px -3px 0 var(--sig-cyan);
+    transform: translate(2px, -1px);
+  }
+  96% {
+    text-shadow: 6px -2px 0 #0a0914, -4px 3px 0 var(--sig-ember);
+    transform: translate(-2px, 1px);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--sig-ember);
+  outline-offset: 3px;
+}
+
+/* Tactile comic-button press feel globally */
+button:active {
+  transform: translate(2px, 2px);
+}
